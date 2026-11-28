@@ -1,8 +1,7 @@
 // Contenu extrait du catalogue « Miamy – Sucré & Salé ».
 // Noms, prix (DH) et descriptions sont repris tels quels du catalogue.
 
-const img = (name) => `/images/${name}.webp`;
-
+const img = (name) => `${import.meta.env.BASE_URL}images/${name}.webp`;
 export const business = {
   name: 'Miamy',
   tagline: 'Sucré & Salé',
