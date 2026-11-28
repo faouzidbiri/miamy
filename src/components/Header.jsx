@@ -38,7 +38,12 @@ export default function Header({ page }) {
     <header className={`header ${overHero ? 'header--transparent' : 'header--solid'}`}>
       <div className="container header__inner">
         <a href="#/" className="header__logo" aria-label="Miamy – Accueil">
-          <img src="/images/logo.webp" alt="Miamy Sucré & Salé" width="132" height="72" />
+         <img
+  src={`${import.meta.env.BASE_URL}images/logo.webp`}
+  alt="Miamy Sucré & Salé"
+  width="132"
+  height="72"
+/>
         </a>
 
         <nav className={`nav ${menuOpen ? 'nav--open' : ''}`} aria-label="Navigation principale">
