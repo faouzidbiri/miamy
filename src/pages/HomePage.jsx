@@ -10,9 +10,9 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero__bg"  style={{
-    backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-cover.webp")`
-  }} aria-hidden="true" />
+        <div className="hero__bg" style={{
+  backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-cover.webp")`
+}}   aria-hidden="true" />
         <div className="hero__overlay" aria-hidden="true" />
         <div className="container hero__content">
           <span className="kicker kicker--light hero__kicker">Sucré & Salé · Fait maison</span>
@@ -73,8 +73,11 @@ export default function HomePage() {
       <section className="section about-teaser">
         <div className="container about-teaser__grid">
           <div className="about-teaser__media" data-reveal>
-            <img src={`${import.meta.env.BASE_URL}images/about-tarte.webp`} alt="Tarte aux fruits Miamy" loading="lazy" />
-            <span className="about-teaser__stamp script">Plus qu’une gourmandise, une émotion !</span>
+<img
+  src={`${import.meta.env.BASE_URL}images/about-tarte.webp`}
+  alt="Tarte aux fruits Miamy"
+  loading="lazy"
+/>            <span className="about-teaser__stamp script">Plus qu’une gourmandise, une émotion !</span>
           </div>
           <div className="about-teaser__text" data-reveal style={{ '--delay': '120ms' }}>
             <span className="kicker">Notre histoire</span>
@@ -91,8 +94,12 @@ export default function HomePage() {
       </section>
 
       <section className="boxes-banner">
-        <img   src={`${import.meta.env.BASE_URL}images/box-family.webp`} alt="" className="boxes-banner__bg" loading="lazy" />
-        <div className="container boxes-banner__inner" data-reveal>
+<img
+  src={`${import.meta.env.BASE_URL}images/box-family.webp`}
+  alt=""
+  className="boxes-banner__bg"
+  loading="lazy"
+/>        <div className="container boxes-banner__inner" data-reveal>
           <span className="kicker kicker--light">Boxes & Formules</span>
           <h2>Des moments gourmands à partager</h2>
           <p className="script">Plus qu’un repas… une expérience</p>
