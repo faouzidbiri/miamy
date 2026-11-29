@@ -24,10 +24,10 @@ export default function AboutPage() {
       <section className="section">
         <div className="container about-teaser__grid">
           <div className="about-teaser__media" data-reveal>
-            <img
-  src={`${import.meta.env.BASE_URL}images/formule-brunch.webp`}
-  alt="Formule Brunch Miamy"
-/>  
+              <img
+    src={`${import.meta.env.BASE_URL}images/formule-brunch.webp`}
+    alt="Formule Brunch Miamy"
+  />  
           </div>
           <div className="about-teaser__text" data-reveal style={{ '--delay': '100ms' }}>
             <span className="kicker">Notre histoire</span>
