@@ -7,7 +7,11 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img src="/images/logo.webp" alt="Miamy Sucré & Salé" className="footer__logo" />
+         <img
+  src={`${import.meta.env.BASE_URL}images/logo.webp`}
+  alt="Miamy Sucré & Salé"
+  className="footer__logo"
+/>
           <p className="script footer__script">Miamy, bien plus qu’une pause gourmande</p>
           <div className="footer__socials">
             <a href={contact.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
@@ -32,6 +36,7 @@ export default function Footer() {
             <li><a href="#/contact">Contact</a></li>
           </ul>
         </div>
+        
         <div>
           <h4>Commander</h4>
           <ul className="footer__contact">
