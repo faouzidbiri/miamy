@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Icon from '../components/Icon';
 import ProductCard from '../components/ProductCard';
 import SectionHeading from '../components/SectionHeading';
@@ -7,23 +8,41 @@ import { useReveal } from '../hooks/useReveal';
 
 export default function HomePage() {
   useReveal([]);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  }, []);
+
   return (
     <>
       <section className="hero">
-        <div className="hero__bg" style={{
-  backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-cover.webp")`
-}}   aria-hidden="true" />
+        <video
+          ref={videoRef}
+          className="hero__video"
+          src={`${import.meta.env.BASE_URL}videos/miamy-hero.mp4`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          aria-hidden="true"
+        />
         <div className="hero__overlay" aria-hidden="true" />
         <div className="container hero__content">
           <span className="kicker kicker--light hero__kicker">Sucré & Salé · Fait maison</span>
           <h1 className="hero__title">
-          Une pause gourmande
+            Une pause gourmande
             <span className="script">à chaque instant !</span>
           </h1>
-          <p className="hero__lead">
-            Viennoiseries dorées, crêpes généreuses, sandwichs, pizzas, boxes à partager et boissons fraîches :
-            chez Miamy, chaque bouchée raconte une histoire de qualité, de fraîcheur et d’amour du fait maison.
-          </p>
           <div className="hero__actions">
             <a href="#/menu" className="btn btn--primary btn--lg">Découvrir notre menu <Icon name="arrowRight" size={18} /></a>
             <a href={business.contact.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn--outline-light btn--lg">
