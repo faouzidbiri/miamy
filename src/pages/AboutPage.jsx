@@ -8,7 +8,12 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       <section className="page-hero">
-        <div className="page-hero__bg" style={{ backgroundImage: 'url(/images/about-tarte.webp)' }} />
+        <div
+  className="page-hero__bg"
+  style={{
+    backgroundImage: `url("${import.meta.env.BASE_URL}images/about-tarte.webp")`
+  }}
+/>
         <div className="container page-hero__content">
           <span className="kicker kicker--light">Notre histoire</span>
           <h1>À propos de Miamy</h1>
@@ -19,7 +24,10 @@ export default function AboutPage() {
       <section className="section">
         <div className="container about-teaser__grid">
           <div className="about-teaser__media" data-reveal>
-            <img src="/images/formule-brunch.webp" alt="Formule Brunch Miamy" />
+            <img
+  src={`${import.meta.env.BASE_URL}images/formule-brunch.webp`}
+  alt="Formule Brunch Miamy"
+/>  
           </div>
           <div className="about-teaser__text" data-reveal style={{ '--delay': '100ms' }}>
             <span className="kicker">Notre histoire</span>
