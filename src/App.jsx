@@ -9,6 +9,7 @@ import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import BoxFamily from './pages/BoxFamily';
 import { CartProvider } from './context/CartContext';
 import { useRoute } from './hooks/useRoute';
 import { business } from './data/menu';
@@ -20,6 +21,7 @@ function Router({ route }) {
     case 'panier': return <CartPage />;
     case 'a-propos': return <AboutPage />;
     case 'contact': return <ContactPage />;
+    case 'box-family': return <BoxFamily />;
     default: return <HomePage />;
   }
 }
