@@ -5,7 +5,6 @@ import { useCart } from '../context/CartContext';
 const links = [
   { to: '#/', label: 'Accueil', page: 'home' },
   { to: '#/menu', label: 'Menu', page: 'menu' },
-  { to: '#/box-family', label: 'Box Family', page: 'box-family' },
   { to: '#/a-propos', label: 'À propos', page: 'a-propos' },
   { to: '#/contact', label: 'Contact', page: 'contact' },
 ];
@@ -39,7 +38,12 @@ export default function Header({ page }) {
     <header className={`header ${overHero ? 'header--transparent' : 'header--solid'}`}>
       <div className="container header__inner">
         <a href="#/" className="header__logo" aria-label="Miamy – Accueil">
-          <img src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="Miamy Sucré & Salé" width="132" height="72" />
+         <img
+  src={`${import.meta.env.BASE_URL}images/logo.webp`}
+  alt="Miamy Sucré & Salé"
+  width="132"
+  height="72"
+/>
         </a>
 
         <nav className={`nav ${menuOpen ? 'nav--open' : ''}`} aria-label="Navigation principale">
@@ -48,7 +52,7 @@ export default function Header({ page }) {
               {l.label}
             </a>
           ))}
-          <a href="#/box-family" className="btn btn--primary nav__cta">Offre 199 DH</a>
+          <a href="#/menu" className="btn btn--primary nav__cta">Commander</a>
         </nav>
 
         <div className="header__actions">
