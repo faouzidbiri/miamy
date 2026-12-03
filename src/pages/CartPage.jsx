@@ -12,7 +12,7 @@ export default function CartPage() {
   return (
     <div className="cart-page">
       <section className="page-hero page-hero--compact">
-        <div className="page-hero__bg" style={{ backgroundImage: 'url(/images/hero-cover.webp)' }} />
+        <div className="page-hero__bg" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-cover.webp")` }} />
         <div className="container page-hero__content">
           <span className="kicker kicker--light">Commande</span>
           <h1>Mon panier</h1>

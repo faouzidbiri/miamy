@@ -38,7 +38,7 @@ export default function MenuPage({ query }) {
   return (
     <div className="menu-page">
       <section className="page-hero">
-        <div className="page-hero__bg" style={{ backgroundImage: 'url(/images/hero-cover.webp)' }} />
+        <div className="page-hero__bg" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-cover.webp")` }} />
         <div className="container page-hero__content">
           <span className="kicker kicker--light">Notre carte</span>
           <h1>Le Menu Miamy</h1>
