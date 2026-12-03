@@ -36,7 +36,6 @@ export default function HomePage() {
           disablePictureInPicture
           aria-hidden="true"
         />
-        <div className="hero__overlay" aria-hidden="true" />
         <div className="container hero__content">
           <span className="kicker kicker--light hero__kicker">Sucré & Salé · Fait maison</span>
           <h1 className="hero__title">

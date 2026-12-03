@@ -458,13 +458,6 @@ p {
   background: var(--espresso);
 }
 
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(90deg, rgba(20, 12, 7, 0.9) 0%, rgba(20, 12, 7, 0.68) 42%, rgba(20, 12, 7, 0.24) 100%), linear-gradient(0deg, rgba(20, 12, 7, 0.78), transparent 36%);
-}
-
 .hero__content {
   position: relative;
   z-index: 1;
@@ -2312,10 +2305,6 @@ a.contact-card:hover {
   .hero {
     min-height: 100svh;
     padding-bottom: 72px;
-  }
-
-  .hero__overlay {
-    background: linear-gradient(180deg, rgba(20, 12, 7, 0.76), rgba(20, 12, 7, 0.86));
   }
 
   .hero__actions .btn {
