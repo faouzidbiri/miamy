@@ -1,127 +1,150 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
+import BoxGourmande from './BoxGourmande';
 import Icon from '../components/Icon';
-import ProductCard from '../components/ProductCard';
 import QuantitySelector from '../components/QuantitySelector';
-import { getCategory, getProduct, products } from '../data/menu';
+import { getCategory, getProduct } from '../data/menu';
+import { productOffers } from '../data/productOffers';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/format';
-import { useReveal } from '../hooks/useReveal';
+import './ProductPage.css';
+import './BakeryLanding.css';
 
-const defaultOptions = (p) => Object.fromEntries((p?.options || []).map((o) => [o.label, o.choices[0]]));
+const pastryImage = name => import.meta.env.BASE_URL + 'images/pain-chocolat-' + name + '.jpg';
 
-export default function ProductPage({ id }) {
-  const product = getProduct(id);
-  const { addItem, openCart } = useCart();
-  const [qty, setQty] = useState(1);
-  const [options, setOptions] = useState(() => defaultOptions(product));
-  const [added, setAdded] = useState(false);
+const reviewsByProduct = {
+  brioche: [
+    ['brioche-the', 'Brioche sur son sachet près d’un verre de thé', 5, 'Avec mon thé', 'La première bouchée était toute douce. Avec mon thé à la menthe, je l’ai mangée nature.'],
+    ['brioche-bureau', 'Brioche ouverte à la main au bureau', 4, 'À la pause', 'La mie se détache en petits filaments. Pour mon goûter, je la préfère avec un carré de chocolat.'],
+    ['brioche-partage', 'Boîte de brioches ouverte sur la table', 5, 'Le goûter en famille', 'On a posé la boîte au milieu de la table. Chacun a garni sa brioche, miel pour les uns, confiture pour les autres.'],
+  ],
+  croissant: [
+    ['croissant-the', 'Croissant sur son sachet à côté d’un verre de thé', 5, 'Au petit-déjeuner', 'J’ai ouvert le sachet pendant que le thé infusait. Les pointes sont bien croustillantes, ma partie préférée !'],
+    ['croissant-bureau', 'Mie du croissant ouvert à la main, au bureau', 4, 'À la pause', 'La mie est légère et on sent bien le beurre. Je le préfère juste un peu plus doré.'],
+    ['croissant-partage', 'Boîte de croissants ouverte sur le plan de travail', 5, 'En famille', 'On a partagé la boîte de six dimanche matin. Il est resté des miettes partout et pas un seul croissant.'],
+  ],
+  'pain-au-chocolat': [
+    ['pain-chocolat-table', 'Deux pains au chocolat dans leur boîte ouverte sur la table', 5, 'Au petit-déjeuner', 'On a ouvert la boîte au petit-déjeuner. Le feuilletage fait plein de miettes, exactement comme j’aime !'],
+    ['pain-chocolat-pause', 'Pain au chocolat ouvert à la main au-dessus du sachet', 4, 'À la pause café', 'Avec mon café, une pièce me suffit. J’aurais juste aimé un peu plus de chocolat aux extrémités.'],
+    ['pain-chocolat-carton', 'Boîte de pains au chocolat posée sur une nappe', 5, 'À partager', 'On a pris le lot de six pour le goûter. Il y en avait juste assez pour que chacun en reprenne un.'],
+  ],
+};
 
-  useEffect(() => {
-    setQty(1);
-    setOptions(defaultOptions(product));
-    setAdded(false);
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+function PastryReviews({ reviews }) {
+  const [first, setFirst] = useState(0);
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const cards = [...reviews.slice(first), ...reviews.slice(0, first), reviews[first]];
+  const advance = step => setFirst(current => (current + step + reviews.length) % reviews.length);
 
-  useReveal([id]);
-
-  if (!product) {
-    return (
-      <div className="container section empty empty--page">
-        <h1>Produit introuvable</h1>
-        <a href="#/menu" className="btn btn--primary">Retour au menu</a>
-      </div>
-    );
-  }
-
-  const category = getCategory(product.category);
-  const related = products
-    .filter((p) => p.id !== product.id && p.category === product.category)
-    .sort((a, b) => (a.group === product.group ? -1 : 0) - (b.group === product.group ? -1 : 0))
-    .slice(0, 4);
-
-  const handleAdd = () => {
-    addItem(product.id, qty, options);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
-  };
-
-  return (
-    <div className="product-page">
-      <div className="container">
-        <nav className="breadcrumb" aria-label="Fil d’Ariane">
-          <a href="#/">Accueil</a><span>/</span>
-          <a href="#/menu">Menu</a><span>/</span>
-          <a href={`#/menu?cat=${category.id}`}>{category.name}</a><span>/</span>
-          <span aria-current="page">{product.name}</span>
-        </nav>
-
-        <div className="product-detail">
-          <div className="product-detail__media" data-reveal>
-            <img src={product.image} alt={product.name} />
-            {product.unit && <span className="card__badge card__badge--lg">Prix à la {product.unit}</span>}
-          </div>
-
-          <div className="product-detail__info" data-reveal style={{ '--delay': '100ms' }}>
-            <span className="kicker">{product.group ? `${product.group} · ${product.groupSubtitle || category.name}` : category.name}</span>
-            <h1>{product.name}</h1>
-            {product.subtitle && <p className="script product-detail__subtitle">{product.subtitle}</p>}
-            <p className="product-detail__price">{formatPrice(product.price)}{product.unit && <small> / {product.unit}</small>}</p>
-            {!product.includes && <p className="product-detail__desc">{product.description}</p>}
-
-            {product.includes && (
-              <div className="includes">
-                <h3>Cette formule comprend</h3>
-                <ul>{product.includes.map((i) => <li key={i}><Icon name="check" size={16} strokeWidth={2.2} />{i}</li>)}</ul>
-              </div>
-            )}
-
-            {product.tags?.length > 0 && (
-              <ul className="tags">{product.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            )}
-
-            {product.options?.map((o) => (
-              <fieldset key={o.label} className="option-group">
-                <legend>{o.label}</legend>
-                <div className="option-group__choices">
-                  {o.choices.map((c) => (
-                    <label key={c} className={`option ${options[o.label] === c ? 'is-selected' : ''}`}>
-                      <input type="radio" name={o.label} value={c} checked={options[o.label] === c} onChange={() => setOptions((prev) => ({ ...prev, [o.label]: c }))} />
-                      {c}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-
-            <div className="buy-box">
-              <div>
-                <span className="buy-box__label">Quantité</span>
-                <QuantitySelector value={qty} onChange={(q) => setQty(Math.max(1, Math.min(99, q)))} />
-              </div>
-              <div className="buy-box__total">
-                <span className="buy-box__label">Total</span>
-                <strong>{formatPrice(product.price * qty)}</strong>
-              </div>
-            </div>
-            <div className="product-detail__actions">
-              <button type="button" className={`btn btn--primary btn--lg btn--grow ${added ? 'is-success' : ''}`} onClick={handleAdd}>
-                <Icon name={added ? 'check' : 'bag'} size={20} /> {added ? 'Ajouté au panier' : 'Ajouter au panier'}
-              </button>
-              <button type="button" className="btn btn--ghost btn--lg" onClick={openCart}>Voir le panier</button>
-            </div>
-            <a href="#/menu" className="back-link"><Icon name="arrowLeft" size={16} /> Retour au menu</a>
-          </div>
-        </div>
-
-        {related.length > 0 && (
-          <section className="section related">
-            <h2 className="related__title">Vous aimerez aussi</h2>
-            <div className="product-grid">
-              {related.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
-            </div>
-          </section>
-        )}
+  return <section className="bakery-reviews pastry-carousel" aria-labelledby="pastry-review-title">
+    <h2 id="pastry-review-title">Les avis en images</h2>
+    <p>Exemples d’avis et photos d’illustration.</p>
+    <div className="pastry-review-window">
+      <div key={first} className="bakery-review-grid pastry-review-track"
+        style={{ animationPlayState: paused ? 'paused' : 'running' }} onAnimationEnd={() => advance(1)}>
+        {cards.map(([photo, alt, stars, title, quote], n) => <figure key={n} aria-hidden={n === reviews.length || undefined}>
+          <img src={import.meta.env.BASE_URL + 'images/' + photo + '.jpg'} alt={alt} loading="lazy" width="92" height="100" />
+          <figcaption><strong>{title}</strong><span aria-label={stars + ' étoiles sur 5'}>{'★'.repeat(stars)}{'☆'.repeat(5-stars)}</span><blockquote>« {quote} »</blockquote></figcaption>
+        </figure>)}
       </div>
     </div>
-  );
+    <div className="croissant-review-controls">
+      <button type="button" aria-label="Avis précédent" onClick={() => advance(-1)}>←</button>
+      <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Reprendre' : 'Pause'}</button>
+      <button type="button" aria-label="Avis suivant" onClick={() => advance(1)}>→</button>
+    </div>
+  </section>;
+}
+
+function PackCard({ product, size, unit, photo, options, onAdd }) {
+  const [packs, setPacks] = useState(1);
+  const pieces = size * packs;
+  return <article className="bakery-pack">
+    <img src={photo} alt="" loading="lazy" />
+    <h3>{size} {unit}{size > 1 ? 's' : ''}</h3>
+    <strong aria-live="polite">{formatPrice(product.price * pieces)}</strong>
+    <QuantitySelector size="sm" value={packs} max={Math.floor(99 / size)} onChange={setPacks} label={`Nombre de lots de ${size}`} />
+    {packs > 1 && <small>{packs} lots · {pieces} {unit}s</small>}
+    <button className="btn launch-cta" onClick={() => onAdd(pieces, options)}><Icon name="bag" size={17} /> Ajouter au panier</button>
+  </article>;
+}
+
+function Landing({ product }) {
+  const { addItem, openCart } = useCart();
+  const [qty, setQty] = useState(1);
+  const [options, setOptions] = useState(() => Object.fromEntries((product.options || []).map(o => [o.label, o.choices[0]])));
+  const panel = useRef(null);
+  const category = getCategory(product.category);
+  const offer = productOffers[product.id];
+  const pairing = offer && getProduct(offer.pairing);
+  const reviews = reviewsByProduct[product.id];
+  const brioche = product.id === 'brioche';
+  const croissant = product.id === 'croissant';
+  const chocolate = product.id === 'pain-au-chocolat';
+  const pastry = product.category === 'patisseries';
+  const isBox = product.category === 'boxes';
+  const unit = product.unit || (isBox ? 'formule' : product.category === 'boissons' ? 'boisson' : pastry ? 'pièce' : 'portion');
+  const photo = brioche ? import.meta.env.BASE_URL + 'images/brioche-matin.webp' : chocolate ? pastryImage('hero') : product.image;
+  const sizes = pastry ? [1,6,12] : [1,2,4];
+  const facts = brioche ? ['Une mie moelleuse', 'Une texture légère et aérienne', 'Du matin au goûter'] : chocolate ? ['Un feuilletage croustillant et doré','Un cœur de chocolat fondant','Parfait pour une pause gourmande'] :
+    product.includes || (product.groupSubtitle ? [product.group, product.name, 'À déguster à votre rythme'] : product.tags || [product.description]);
+  const add = (count, selection) => { addItem(product.id,count,selection); openCart(); };
+  const order = () => { panel.current.focus({preventScroll:true}); panel.current.scrollIntoView({block:'start'}); };
+  if (product.id === 'box-gourmande') return <BoxGourmande product={product} qty={qty} setQty={setQty} options={options} setOptions={setOptions} handleAdd={() => addItem(product.id,qty,options)} openCart={openCart} />;
+  return <div className={'bakery-landing' + (chocolate ? ' bakery-chocolat' : croissant ? ' bakery-croissant' : brioche ? ' bakery-brioche' : '')}>
+    <section className="bakery-hero">
+      <img src={croissant ? import.meta.env.BASE_URL + 'images/croissant-matin.webp' : photo} alt="" fetchPriority="high" />
+      <div className="container bakery-hero-inner"><div className="bakery-copy">
+        <a className="bakery-pill" href={`#/menu?cat=${category.id}`}><Icon name={category.icon} size={19} /> {product.name}</a>
+        <h1>{brioche ? <>Une brioche moelleuse, <em>tout en douceur.</em></> : croissant ? <>Le croissant <em>du matin.</em></> : chocolate ? <>Le croustillant du feuilletage. <em>Le fondant du chocolat.</em></> : offer?.headline || product.name}</h1>
+        <p>{product.description}</p>
+        <div className="bakery-attributes"><span><Icon name={category.icon} />{product.tags?.includes('Fait maison') ? 'Fait maison' : category.short}</span>{pairing && <span><Icon name={isBox ? 'box' : 'heart'} />{brioche ? 'Texture légère et aérienne' : chocolate ? 'Idéal avec un café' : isBox ? product.subtitle : 'Avec ' + pairing.name}</span>}</div>
+        <button className="btn launch-cta" onClick={order}><Icon name="bag" /> Commander maintenant <Icon name="arrowRight" /></button>
+      </div><div className="bakery-price"><strong>{formatPrice(product.price)}</strong><small>/ {unit}</small></div></div>
+    </section>
+    <div className="container bakery-body">
+      <div className="bakery-trust">{[[category.icon,category.short,'À la carte chez Miamy'],['truck','Livraison à Marrakech','Et dans ses environs'],['whatsapp','Confirmation sur WhatsApp','Vérifiez votre commande avec nous']].map(([icon,title,text])=><div key={icon}><Icon name={icon} size={30}/><span><b>{title}</b><small>{text}</small></span></div>)}</div>
+      {product.id === 'croissant' ? <section className="croissant-cafe">
+        <img src={import.meta.env.BASE_URL + 'images/croissant-cafe.webp'} alt="Croissant ouvert, feuilletage doré et tasse de café" loading="lazy" />
+        <div className="croissant-cafe-copy">
+          <h2>À l’heure <em>du café</em></h2>
+          <p>Des pointes qui craquent, une mie légère au bon goût de beurre.</p>
+          <ul><li><Icon name="chef" size={20} /> Fait maison</li><li><Icon name="cup" size={20} /> Idéal au petit-déjeuner</li></ul>
+        </div>
+      </section> : <section className="bakery-story"><img src={brioche ? import.meta.env.BASE_URL + 'images/brioche-mie.webp' : photo} alt="" loading="lazy" /><div><h2>{brioche || chocolate ? 'Le plaisir à chaque bouchée' : offer?.chapter}</h2><ul>{facts.map((fact,i)=><li key={fact}><Icon name={['chef',category.icon,'heart','cup'][i%4]} size={25}/>{fact}</li>)}</ul></div></section>}
+      <section className="bakery-choose" ref={panel} tabIndex={-1}><h2>Choisissez votre quantité</h2>
+        {product.options?.map(group=><fieldset key={group.label}><legend>{group.label}</legend>{group.choices.map(choice=><label key={choice}><input type="radio" name={group.label} value={choice} checked={options[group.label]===choice} onChange={()=>setOptions(prev=>({...prev,[group.label]:choice}))}/> {choice}</label>)}</fieldset>)}
+        <div className="bakery-packs">{sizes.map(size=><PackCard key={size} size={size} unit={unit} product={product} photo={brioche ? import.meta.env.BASE_URL + 'images/brioche-' + size + '.jpg' : chocolate ? pastryImage(size) : photo} options={options} onAdd={add}/>)}</div>
+      </section>
+      {brioche && pairing ? <section className="brioche-duo">
+        <img src={import.meta.env.BASE_URL + 'images/brioche-chocolat-chaud.webp'} alt="Brioche déchirée à côté d’une tasse de chocolat chaud" loading="lazy" />
+        <div className="brioche-duo-copy">
+          <h2>La brioche <em>à tremper.</em></h2>
+          <p>Un morceau de mie filante, une gorgée de chocolat chaud. Le goûter prend tout son temps.</p>
+          <a href={`#/produit/${pairing.id}`}><Icon name="cup" size={18} />{pairing.name} · {formatPrice(pairing.price)}<Icon name="arrowRight" size={17} /></a>
+        </div>
+      </section> : croissant && pairing ? <section className="croissant-pairing">
+        <div className="croissant-pairing-copy">
+          <h2>Pourquoi choisir le <em>{product.name} Miamy ?</em></h2>
+          <p>{offer.story}</p>
+        </div>
+        <a href={`#/produit/${pairing.id}`} className="croissant-pairing-link">
+          <img src={pairing.image} alt="" loading="lazy" />
+          <span><small>À découvrir avec</small><strong>{pairing.name}</strong><b>{formatPrice(pairing.price)}</b></span>
+          <Icon name="arrowRight" size={20} />
+        </a>
+      </section> : <section className="bakery-why"><div><h2>Pourquoi choisir <em>{product.name} Miamy ?</em></h2></div><p>{offer?.story}</p>
+        {pairing && <a href={`#/produit/${pairing.id}`}><Icon name={isBox ? 'box' : 'cup'} /><b>{isBox ? 'Une autre formule' : 'À découvrir avec'}</b><span>{pairing.name} · {formatPrice(pairing.price)}</span></a>}
+      </section>}
+      {reviews && <PastryReviews reviews={reviews} />}
+      <section className="bakery-faq"><h2>Questions fréquentes (FAQ)</h2>
+        {[[category.icon,'Quelle quantité puis-je commander ?',`Choisissez un lot de ${sizes.join(', ')} ${unit}s, puis ajustez le nombre de lots avant de l’ajouter au panier.`],['truck','Quels sont les frais de livraison ?','Les frais et le délai sont confirmés selon votre adresse.'],['whatsapp','Comment se passe la confirmation ?','Ouvrez votre panier puis envoyez le récapitulatif sur WhatsApp. Miamy confirme votre commande avec vous.']].map(([icon,q,a])=><details key={q}><summary><Icon name={icon}/>{q}</summary><p>{a}</p></details>)}
+      </section>
+    </div>
+    <footer className="bakery-end product-order-footer"><img src={import.meta.env.BASE_URL+'images/logo.png'} alt="Miamy"/><strong>{product.name} — {formatPrice(product.price)} / {unit}</strong><button className="btn launch-cta" onClick={order}>Commander maintenant <Icon name="arrowRight" size={18}/></button></footer>
+  </div>;
+}
+
+export default function ProductPage({id}) {
+  const product=getProduct(id);
+  return product ? <Landing key={id} product={product}/> : <div className="container section empty empty--page"><h1>Produit introuvable</h1><a href="#/menu" className="btn btn--primary">Retour au menu</a></div>;
 }

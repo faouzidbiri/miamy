@@ -9,7 +9,7 @@ const links = [
   { to: '#/contact', label: 'Contact', page: 'contact' },
 ];
 
-export default function Header({ page }) {
+export default function Header({ page, productHero }) {
   const { count, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,7 +31,7 @@ export default function Header({ page }) {
     return () => clearTimeout(t);
   }, [count]);
 
-  const overHero = page === 'home' && !scrolled && !menuOpen;
+  const overHero = (page === 'home' || page === 'menu' || productHero) && !scrolled && !menuOpen;
   const active = page === 'produit' ? 'menu' : page;
 
   return (
@@ -56,7 +56,7 @@ export default function Header({ page }) {
         </nav>
 
         <div className="header__actions">
-          <button type="button" className={`icon-btn cart-btn ${bump ? 'is-bumping' : ''}`} onClick={openCart} aria-label={`Ouvrir le panier (${count} article${count > 1 ? 's' : ''})`}>
+          <button type="button" className={`icon-btn cart-btn ${count > 0 ? 'cart-btn--filled' : ''} ${bump ? 'is-bumping' : ''}`} onClick={openCart} aria-label={`Ouvrir le panier (${count} article${count > 1 ? 's' : ''})`}>
             <Icon name="bag" size={22} />
             {count > 0 && <span className="cart-btn__badge">{count}</span>}
           </button>

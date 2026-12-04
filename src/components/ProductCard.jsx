@@ -2,7 +2,7 @@ import Icon from './Icon';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/format';
 
-export default function ProductCard({ product, index = 0 }) {
+export default function ProductCard({ product, index = 0, reveal = true }) {
   const { addItem } = useCart();
   const needsChoice = Boolean(product.options?.length);
   const href = `#/produit/${product.id}`;
@@ -17,7 +17,7 @@ export default function ProductCard({ product, index = 0 }) {
   };
 
   return (
-    <article className="card" data-reveal style={{ '--delay': `${Math.min(index, 8) * 50}ms` }}>
+    <article className="card" data-reveal={reveal || undefined} style={{ '--delay': `${Math.min(index, 8) * 50}ms` }}>
       <a href={href} className="card__media" aria-label={`Voir ${product.name}`}>
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.unit && <span className="card__badge">à la {product.unit}</span>}

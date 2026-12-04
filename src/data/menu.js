@@ -1,3 +1,4 @@
+import { productDescriptions } from './productDescriptions';
 // Contenu extrait du catalogue « Miamy – Sucré & Salé ».
 // Noms, prix (DH) et descriptions sont repris tels quels du catalogue.
 
@@ -135,7 +136,14 @@ const raw = [
   fromGroup('chaudes', 'cafe-au-lait', 'Café au lait', 6),
 ];
 
-export const products = raw.map((p) => ({ category: 'boissons', ...p }));
+export const products = raw.map((p) => ({
+  category: 'boissons',
+  ...p,
+  ...(productDescriptions[p.id] && {
+    image: `${import.meta.env.BASE_URL}images/catalogue/${p.id}.jpg`,
+    description: productDescriptions[p.id],
+  }),
+}));
 
 export const getProduct = (id) => products.find((p) => p.id === id);
 export const getCategory = (id) => categories.find((c) => c.id === id);

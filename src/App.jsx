@@ -11,7 +11,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import { CartProvider } from './context/CartContext';
 import { useRoute } from './hooks/useRoute';
-import { business } from './data/menu';
+import { business, getProduct } from './data/menu';
 
 function Router({ route }) {
   switch (route.page) {
@@ -26,13 +26,14 @@ function Router({ route }) {
 
 export default function App() {
   const route = useRoute();
+  const isProductPage = route.page === 'produit' && Boolean(getProduct(route.param));
   return (
     <CartProvider>
-      <Header page={route.page} />
+      <Header page={route.page} productHero={isProductPage} />
       <main key={route.path} className="page-enter">
         <Router route={route} />
       </main>
-      <Footer />
+      {!isProductPage && <Footer />}
       <CartDrawer />
       <Toast />
       <a href={business.contact.whatsappUrl} target="_blank" rel="noreferrer" className="wa-float" aria-label="Contacter Miamy sur WhatsApp">

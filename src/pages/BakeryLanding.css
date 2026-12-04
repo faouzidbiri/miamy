@@ -1,0 +1,243 @@
+.bakery-landing { color:#34190e; background:linear-gradient(#f9e9d6,#fff7eb 65%,#fae8d8); }
+.bakery-hero { position:relative; isolation:isolate; overflow:hidden; background:#32160b; color:#fff7e9; }
+.bakery-hero>img { position:absolute; inset:0 0 0 auto; width:64%; height:100%; object-fit:cover; z-index:-2; }
+.bakery-chocolat .bakery-hero>img { width:100%; object-position:center 55%; }
+.bakery-hero::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#301306 12%,#391b0df2 35%,transparent 76%),linear-gradient(#21100899,transparent 32%); }
+.bakery-hero-inner { position:relative; padding-block:calc(var(--header-h) + 24px) 55px; }
+.bakery-copy { width:49%; }
+.bakery-pill,.bakery-attributes span,.bakery-trust>div { display:inline-flex; align-items:center; gap:9px; }
+.bakery-pill,.bakery-landing .launch-cta { background:linear-gradient(#ffe78d,#ffbf22); color:#331b08; font-weight:750; }
+.bakery-pill { border-radius:22px; padding:5px 15px; }
+.bakery-copy h1,.bakery-body h2,.bakery-price { font-family:var(--font-serif); font-style:italic; font-weight:800; line-height:1.02; }
+.bakery-copy h1 { color:inherit; font-size:clamp(2.4rem,4.5vw,4.3rem); margin:10px 0; text-wrap:balance; }
+.bakery-copy h1 em { color:#ffda8c; }
+.bakery-copy p { font-size:clamp(1rem,1.4vw,1.22rem); max-width:39ch; }
+.bakery-attributes { display:flex; gap:15px; flex-wrap:wrap; margin-block:18px 12px; }
+.bakery-attributes svg { color:#ffce59; }
+.bakery-landing .launch-cta { margin:0; }
+.bakery-price { position:absolute; left:52%; top:calc(var(--header-h) + 12px); display:grid; text-align:center; padding:14px 20px; border-radius:44% 38% 42% 34%; transform:rotate(-8deg); background:#ffd569; color:#7f170d; box-shadow:0 4px 15px #40190b33; }
+.bakery-price strong { font-size:clamp(1.8rem,3.9vw,3.8rem); }
+.bakery-price small { font-size:clamp(.98rem,1.8vw,1.6rem); }
+.bakery-body { position:relative; display:grid; gap:clamp(20px,2.4vw,36px); padding-bottom:20px; }
+.bakery-trust,.bakery-why,.bakery-pack,.bakery-faq details { border-radius:18px; border:1px solid #ead1b6; box-shadow:0 4px 9px #77381616; background:#fff6e9; }
+.bakery-trust { margin-top:-23px; display:grid; grid-template-columns:repeat(3,1fr); padding:18px 8px; }
+.bakery-trust>div { justify-content:center; padding-inline:10px; }
+.bakery-trust>div+div { border-left:1px solid #e8cfb3; }
+.bakery-trust svg,.bakery-why svg,.bakery-faq svg { color:#8a1e16; flex-shrink:0; }
+.bakery-trust small,.bakery-why a span { display:block; }
+.bakery-story,.bakery-end,.bakery-why>div { color:#fff5e2; background:linear-gradient(115deg,#861d17,#430d0b); border-radius:22px; overflow:hidden; }
+.bakery-story { display:grid; grid-template-columns:1.15fr 1fr; align-items:stretch; }
+.bakery-story>img { width:100%; height:100%; max-height:320px; object-fit:cover; }
+.bakery-chocolat .bakery-story>img { object-position:right center; }
+.bakery-story>div { align-self:center; padding:clamp(18px,3vw,40px); text-align:center; }
+.bakery-body h2 { font-size:clamp(1.65rem,3.2vw,2.95rem); color:#761b13; }
+.bakery-story h2,.bakery-why h2 { color:inherit; }
+.bakery-story ul { display:flex; justify-content:center; margin:18px 0 0; list-style:none; padding:0; gap:10px; }
+.bakery-story li { display:flex; flex:1; align-items:center; flex-direction:column; gap:7px; font-size:.92rem; line-height:1.25; }
+.bakery-story li+li { border-left:1px solid #d19267; padding-left:8px; }
+.bakery-story svg { color:#ffce50; }
+.bakery-choose { scroll-margin-top:calc(var(--header-h) + 12px); }
+.bakery-choose>h2,.bakery-faq>h2 { text-align:center; margin-bottom:16px; }
+.bakery-choose>h2::before,.bakery-faq>h2::before,.bakery-choose>h2::after,.bakery-faq>h2::after { content:''; display:inline-block; width:clamp(12px,5vw,65px); height:4px; border-radius:50%; background:#eba719; margin:0 .4em .22em; }
+.bakery-packs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.bakery-pack { padding:16px; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; }
+.bakery-pack>img { width:100%; height:clamp(110px,13vw,180px); object-fit:cover; border-radius:10px; }
+.bakery-chocolat .bakery-pack>img { object-fit:contain; mix-blend-mode:multiply; }
+.bakery-pack h3 { color:#64160e; font-size:1.6rem; }
+.bakery-pack>strong { background:#941e16; color:white; border-radius:20px; padding:2px 20px; font:italic 700 1.45rem var(--font-serif); }
+.bakery-pack .launch-cta { margin-top:auto; }
+.bakery-choose fieldset { display:flex; gap:12px; flex-wrap:wrap; border:0; margin:12px 0; padding:0; }
+.bakery-choose legend { font-weight:700; }
+.bakery-choose input { accent-color:#8a2014; }
+.bakery-why { min-height:155px; display:grid; grid-template-columns:1.3fr 1fr .8fr; align-items:center; overflow:hidden; }
+.bakery-why>div { align-self:stretch; display:grid; align-content:center; padding:clamp(22px,2.3vw,34px); }
+.bakery-why h2 { font-size:clamp(1.55rem,2.6vw,2.55rem); }
+.bakery-why em { color:#ffcf63; }
+.bakery-why p,.bakery-why a { padding:14px; font-size:.93rem; }
+.bakery-why a b { margin-left:6px; }
+.bakery-faq details { margin:5px 0; }
+.bakery-faq summary { display:flex; gap:12px; align-items:center; padding:10px 18px; cursor:pointer; font-weight:700; }
+.bakery-faq summary::after { content:'+'; margin-left:auto; }
+.bakery-faq [open] summary::after { content:'−'; }
+.bakery-faq details p { padding:0 18px 12px; }
+.bakery-end { padding:12px 24px; display:flex; align-items:center; justify-content:space-around; gap:12px; }
+.bakery-end img { width:70px; filter:brightness(0) invert(1); }
+@media(max-width:740px) {
+ .bakery-copy { width:100%; } .bakery-hero>img { width:100%; height:300px; object-position:center; }
+ .bakery-chocolat .bakery-hero>img { object-position:right; }
+ .bakery-hero::before { background:linear-gradient(#21100899,transparent 100px,#32160b 295px); }
+ .bakery-hero-inner { padding-top:245px; } .bakery-price { left:4px; top:calc(var(--header-h) + 8px); }
+ .bakery-trust { padding:10px 4px; } .bakery-trust>div { flex-direction:column; text-align:center; font-size:.81rem; }
+ .bakery-story,.bakery-why { grid-template-columns:1fr; } .bakery-story>img { height:175px; }
+ .bakery-packs { gap:8px; } .bakery-pack { padding:10px 5px; }
+ .bakery-pack .launch-cta { padding:8px; font-size:.8rem; } .bakery-pack .launch-cta svg { display:none; }
+ .bakery-pack h3 { font-size:1.15rem; } .bakery-end { flex-wrap:wrap; text-align:center; }
+}
+@media(max-width:480px) {
+ .bakery-packs { grid-template-columns:1fr; }
+ .bakery-pack { display:grid; grid-template-columns:36% 1fr; justify-items:center; padding:12px; }
+ .bakery-pack>img { grid-row:1 / span 5; align-self:center; }
+ .bakery-pack>*:not(img) { grid-column:2; }
+}
+
+.product-order-footer:is(.bakery-end,.gour-end) {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(24px,5vw,80px);
+  min-height: 180px;
+  padding: 34px max(6vw,calc((100% - 1180px)/2));
+  border-radius: 32px 32px 0 0;
+  text-align: center;
+}
+.product-order-footer > img { width: clamp(100px,10vw,145px); }
+.product-order-footer strong { font: 700 clamp(1.45rem,2.4vw,2.25rem)/1.15 var(--font-serif); }
+.product-order-footer .btn { min-height: 54px; }
+@media (max-width: 760px) {
+  .product-order-footer:is(.bakery-end,.gour-end) {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: center;
+    gap: 14px;
+    padding: 28px 20px 82px;
+  }
+}
+
+.bakery-reviews > h2, .bakery-reviews > p { text-align:center; }
+.bakery-reviews > p { margin:7px 0 18px; color:#725342; font-size:.88rem; }
+.bakery-review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.bakery-review-grid figure { margin:0; padding:16px; display:flex; align-items:flex-start; gap:14px; border:1px solid #ead1b6; border-radius:18px; background:#fff8ef; }
+.bakery-review-grid img { width:clamp(68px,6.4vw,92px); height:100px; object-fit:cover; border-radius:10px; }
+.bakery-review-grid figcaption span { display:block; color:#a76303; letter-spacing:.08em; }
+.bakery-review-grid blockquote { margin:5px 0 0; font-size:.92rem; line-height:1.45; }
+@media(max-width:900px) {
+  .bakery-review-grid { grid-template-columns:1fr; }
+  .bakery-review-grid img { width:84px; height:88px; }
+}
+
+.croissant-cafe {
+  position:relative; isolation:isolate; overflow:hidden; display:grid; align-items:center;
+  min-height:clamp(275px,27vw,370px); border-radius:22px;
+  color:#fff4df; background:#321510; box-shadow:0 9px 24px #49230e22;
+}
+.croissant-cafe > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.croissant-cafe::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,transparent 32%,#34131077 54%,#30120ee8 100%); }
+.croissant-cafe-copy { margin-left:54%; padding:30px clamp(18px,3vw,44px) 30px 0; }
+.croissant-cafe-copy h2 { font-size:clamp(2.4rem,4.3vw,4rem); color:inherit; }
+.croissant-cafe-copy h2 em { color:#ffd685; }
+.croissant-cafe-copy p { margin:14px 0 22px; max-width:33ch; line-height:1.5; }
+.croissant-cafe-copy ul { display:flex; flex-wrap:wrap; gap:10px 18px; list-style:none; padding:14px 0 0; margin:0; border-top:1px solid #edc79255; }
+.croissant-cafe-copy li { display:flex; gap:7px; align-items:center; font-size:.9rem; }
+.croissant-cafe-copy svg { color:#ffd685; }
+@media(max-width:650px) {
+  .croissant-cafe { align-items:end; min-height:365px; }
+  .croissant-cafe > img { height:65%; object-position:22% center; }
+  .croissant-cafe::before { background:linear-gradient(0deg,#321510 37%,transparent 74%); }
+  .croissant-cafe-copy { margin:170px 0 0; padding:22px; }
+  .croissant-cafe-copy p { margin:9px 0 14px; }
+}
+
+.croissant-pairing {
+  display:grid; grid-template-columns:minmax(0,1.6fr) minmax(245px,.9fr);
+  align-items:center; gap:clamp(20px,4vw,60px); padding:clamp(22px,3.2vw,46px);
+  border-radius:24px; border:1px solid #814635; background:radial-gradient(ellipse at top left,#88342a,transparent 66%),#401612;
+  color:#fff3de; box-shadow:0 8px 25px #4c23151a;
+}
+.croissant-pairing-copy { padding-left:clamp(12px,2vw,28px); border-left:2px solid #eeb868; }
+.croissant-pairing-copy h2 { color:inherit; font-size:clamp(1.75rem,2.9vw,2.7rem); }
+.croissant-pairing-copy h2 em { color:#ffce7d; white-space:normal; }
+.croissant-pairing-copy p { max-width:55ch; margin:12px 0 0; color:#fae6d1; line-height:1.55; }
+.croissant-pairing-link {
+  display:grid; grid-template-columns:clamp(68px,7vw,98px) 1fr auto; align-items:center; gap:14px;
+  padding:12px; border-radius:18px; background:#fff3dd; color:#4f2019; text-decoration:none;
+}
+.croissant-pairing-link img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; }
+.croissant-pairing-link span { display:grid; justify-items:start; gap:3px; }
+.croissant-pairing-link strong { font:700 clamp(1.15rem,1.7vw,1.55rem)/1.12 var(--font-serif); }
+.croissant-pairing-link b { color:#823722; }
+.croissant-pairing-link > svg { margin-right:4px; }
+.croissant-pairing-link:hover strong { text-decoration:underline; text-underline-offset:3px; }
+.croissant-pairing-link:focus-visible { outline:3px solid #ffce7d; outline-offset:4px; }
+@media(max-width:700px) {
+  .croissant-pairing { grid-template-columns:minmax(0,1fr); gap:18px; }
+}
+
+.croissant-review-controls { display:flex; gap:10px; align-items:center; justify-content:center; margin-top:14px; }
+.croissant-review-controls button { min-width:40px; min-height:38px; padding:5px 12px; border:1px solid #dab997; border-radius:22px; background:#fff7ed; color:#63221a; cursor:pointer; }
+.croissant-review-controls button:hover { background:#f8dec0; }
+
+.pastry-carousel { min-width:0; }
+.pastry-review-window { overflow:hidden; }
+.pastry-review-track {
+  --card-width:calc((100% - 24px)/3);
+  display:flex; gap:12px; animation:pastry-review-step 6s ease-in-out both;
+}
+.pastry-review-track figure { box-sizing:border-box; flex:0 0 var(--card-width); min-width:0; }
+.pastry-review-track img { flex-shrink:0; }
+@keyframes pastry-review-step {
+  0%, 91% { transform:translateX(0); }
+  100% { transform:translateX(calc(-1 * var(--card-width) - 12px)); }
+}
+@media(max-width:900px) { .pastry-review-track { --card-width:calc((100% - 12px)/2); } }
+@media(max-width:620px) { .pastry-review-track { --card-width:100%; } }
+
+.bakery-croissant .bakery-hero { background:#28170f; }
+.bakery-croissant .bakery-hero > img { width:100%; height:100%; object-position:65% 56%; }
+.bakery-croissant .bakery-hero::before {
+  background:linear-gradient(90deg,#211008e0, #25160b88 37%,transparent 63%),linear-gradient(180deg,#20110994,transparent 24%);
+}
+.bakery-croissant .bakery-hero-inner { padding-block:calc(var(--header-h) + clamp(30px,4vw,70px)) clamp(60px,6vw,95px); }
+.bakery-croissant .bakery-pill { background:#322118b5; border:1px solid #e8c38f99; color:#ffdeab; }
+.bakery-croissant .bakery-copy h1 { font-size:clamp(3rem,6.3vw,6.4rem); line-height:.97; margin:18px 0; }
+.bakery-croissant .bakery-copy h1 em { display:block; color:#ffd188; }
+.bakery-croissant .bakery-attributes { margin-block:18px 22px; }
+.bakery-croissant .bakery-price {
+  left:auto; right:4%; top:calc(var(--header-h) + 18px);
+  width:clamp(94px,8.5vw,136px); aspect-ratio:1; align-content:center; padding:0;
+  border:4px double #92511e; border-radius:50%; color:#53210f;
+  background:radial-gradient(at 32% 22%,#fff3af,#ffc95f 68%,#dba043);
+  box-shadow:0 5px 22px #25120766;
+}
+.bakery-croissant .bakery-price strong { font-size:clamp(1.85rem,3vw,3rem); }
+.bakery-croissant .bakery-price small { font-size:1rem; }
+@media(max-width:740px) {
+  .bakery-croissant .bakery-hero > img { height:310px; object-position:82% center; }
+  .bakery-croissant .bakery-hero::before { background:linear-gradient(180deg,#20110988,transparent 100px,transparent 190px,#28170f 310px); }
+  .bakery-croissant .bakery-hero-inner { padding-block:255px 50px; }
+  .bakery-croissant .bakery-price { left:0; right:auto; top:calc(var(--header-h) + 8px); width:82px; }
+  .bakery-croissant .bakery-copy h1 { margin:12px 0; }
+}
+
+.bakery-brioche .bakery-hero > img { width:100%; object-position:70% 57%; }
+.bakery-brioche .bakery-copy h1 { font-size:clamp(2.8rem,5.1vw,5.3rem); }
+.bakery-brioche .bakery-copy h1 em { display:block; color:#ffd477; }
+.bakery-brioche .bakery-price { border:3px double #ac661e; background:radial-gradient(at 32% 18%,#ffed9b,#ffc54f 75%); }
+.bakery-brioche .bakery-pack img { object-fit:contain; mix-blend-mode:multiply; }
+.bakery-brioche .bakery-story { background:linear-gradient(110deg,#98271d,#441411); }
+@media(min-width:741px) {
+  .bakery-brioche .bakery-hero-inner { padding-block:calc(var(--header-h) + 40px) 74px; }
+}
+@media(max-width:740px) {
+  .bakery-brioche .bakery-hero > img { object-position:86% center; }
+}
+
+.brioche-duo {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  min-height:clamp(300px,31vw,410px); overflow:hidden; border-radius:24px;
+  color:#fff6e8; background:#371414; box-shadow:0 10px 28px #48211124;
+}
+.brioche-duo > img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:72% center; }
+.brioche-duo::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#301012f2 0%,#301012bf 29%,transparent 66%); }
+.brioche-duo-copy { width:49%; padding:clamp(24px,4vw,60px); }
+.brioche-duo-copy h2 { color:inherit; font-size:clamp(2.7rem,5vw,4.8rem); line-height:.98; }
+.brioche-duo-copy em { display:block; color:#ffd08a; }
+.brioche-duo-copy p { margin:16px 0 22px; max-width:32ch; line-height:1.5; }
+.brioche-duo-copy a { display:inline-flex; align-items:center; gap:10px; border-radius:28px; background:#ffe1a7; color:#451913; padding:12px 18px; font-weight:700; }
+.brioche-duo-copy a:hover { background:#fff1cb; }
+.brioche-duo-copy a:focus-visible { outline:3px solid white; outline-offset:4px; }
+@media(max-width:680px) {
+  .brioche-duo > img { height:230px; object-position:85% center; }
+  .brioche-duo::before { background:linear-gradient(180deg,transparent 150px,#371414 230px); }
+  .brioche-duo-copy { width:100%; padding:200px 22px 26px; }
+  .brioche-duo-copy em { display:inline; }
+}
+

@@ -1,6 +1,8 @@
 import Icon from './Icon';
 import { business, categories } from '../data/menu';
 
+const schoolMapUrl = 'https://www.google.com/maps/search/?api=1&query=ISTA+NTIC+Sidi+Youssef+Ben+Ali+Marrakech&query_place_id=ChIJ24xs09Dvrw0RjabafFoysTU';
+
 export default function Footer() {
   const { contact } = business;
   return (
@@ -16,6 +18,8 @@ export default function Footer() {
           <div className="footer__socials">
             <a href={contact.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
             <a href={contact.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Icon name="facebook" /></a>
           </div>
         </div>
         <div>
@@ -42,7 +46,12 @@ export default function Footer() {
           <ul className="footer__contact">
             <li><Icon name="whatsapp" size={16} /> <a href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></li>
             <li><Icon name="instagram" size={16} /> <a href={contact.instagramUrl} target="_blank" rel="noreferrer">@{contact.instagramHandle}</a></li>
-            <li><Icon name="truck" size={16} /> Livraison disponible</li>
+            <li>
+              <a className="footer__contact-item" href={schoolMapUrl} target="_blank" rel="noreferrer">
+                <Icon name="mapPin" size={16} /> Localisation
+              </a>
+            </li>
+            <li><span className="footer__contact-item"><Icon name="mail" size={16} /> E-mail</span></li>
           </ul>
         </div>
       </div>

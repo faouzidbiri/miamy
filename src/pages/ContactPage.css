@@ -1,0 +1,62 @@
+.reach { padding-top: var(--header-h); background: #faf4ec; }
+.reach-hero, .reach-invite { position: relative; isolation: isolate; overflow: hidden; background: #321b0e; color: #fff8eb; }
+.reach-hero img, .reach-invite img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reach-hero img { object-position: center 45%; }
+.reach-hero .container { padding: clamp(22px, 3vw, 44px) 5%; }
+.reach-hero h1 { font-size: clamp(2.35rem, 4.4vw, 3.8rem); color: inherit; margin: 0; }
+.reach-hero .script { color: var(--gold); font-size: 1.65rem; }
+.reach-body { display: grid; gap: clamp(24px, 2.6vw, 38px); padding-block: 24px; }
+.reach h2 { font-size: clamp(1.8rem, 3.3vw, 2.65rem); }
+.reach .kicker { margin-bottom: 5px; }
+.reach-heading { text-align: center; margin-bottom: 14px; }
+.reach-heading .script { color: var(--caramel); font-size: 1.35rem; }
+.reach-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.reach-channel, .reach-delivery, .reach-location, .reach-faq > div { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); }
+.reach-channel { display: flex; align-items: flex-start; flex-direction: column; padding: clamp(16px,2vw,28px); }
+.reach-channel:hover { box-shadow: var(--shadow); }
+.reach-icon { background: var(--choco); color: #fff4df; padding: 10px; display: inline-flex; border-radius: 12px; margin-bottom: 10px; }
+.reach-icon--whatsapp { background: #168448; color: white; }
+.reach-channel h3 { font-size: 1.45rem; }
+.reach-channel p, .reach-delivery p, .reach-location p { line-height: 1.4; }
+.reach-channel strong { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 15px; font-size: .96rem; color: #985918; }
+.reach-location { display: grid; grid-template-columns: 42% 1fr; padding: 8px; background: linear-gradient(110deg,#fffaf3,#f0dec8); }
+.reach-location > div { padding: clamp(16px,2.5vw,32px); }
+.reach-location p { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
+.reach-location p svg { color: var(--caramel); flex-shrink: 0; }
+.reach-location b { display: block; }
+.reach-location iframe { border: 0; border-radius: 14px; width: 100%; height: 100%; min-height: 245px; background: #ede5d8; }
+.reach-delivery { display: flex; align-items: flex-start; gap: 12px; padding: 18px 14px; }
+.reach-delivery > span { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #f6e8d3; color: #a36319; }
+.reach-delivery h3 { font: 700 1rem var(--font-sans); }
+.reach-delivery p { font-size: .9rem; }
+.reach-faq { width: min(95%, 1140px); margin: auto; }
+.reach-faq details + details { border-top: 1px solid var(--line); }
+.reach-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; padding: 9px 22px; }
+.reach-faq summary::-webkit-details-marker { display: none; }
+.reach-faq summary svg { color: #9e631b; flex-shrink: 0; }
+.reach-faq details[open] summary svg { transform: rotate(45deg); }
+.reach-faq details p { padding: 0 22px 15px; }
+.reach-faq details a { text-decoration: underline; }
+.reach-invite { border-radius: 20px; }
+.reach-invite img { left: auto; width: 49%; }
+.reach-invite::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#30190d 45%,transparent 77%); }
+.reach-invite > div { padding: clamp(22px,3vw,42px) 6%; max-width: 65%; }
+.reach-invite h2 { color: inherit; }
+.reach-invite .btn { margin-top: 14px; }
+@media(max-width:880px) {
+  .reach-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+  .reach-location { grid-template-columns: 1fr; }
+  .reach-faq { width: 100%; }
+  .reach-hero img { object-position: 70% center; }
+  .reach-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #27120655; }
+  .reach-invite > div { max-width: 100%; }
+  .reach-invite::before { background: linear-gradient(90deg,#30190df5 15%,#30190dbb 72%,#30190d66); }
+}
+@media(max-width:460px) {
+  .reach-grid { grid-template-columns: 1fr; }
+  .reach-channel { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; }
+  .reach-icon { grid-row: span 3; align-self: start; justify-content: center; }
+  .reach-channel strong { padding-top: 7px; }
+}

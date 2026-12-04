@@ -1,3 +1,4 @@
+import { reviews } from '../data/reviews';
 import { useEffect, useRef } from 'react';
 import Icon from '../components/Icon';
 import ProductCard from '../components/ProductCard';
@@ -5,6 +6,8 @@ import SectionHeading from '../components/SectionHeading';
 import ContactSection from '../components/ContactSection';
 import { business, categories, featuredProducts, products } from '../data/menu';
 import { useReveal } from '../hooks/useReveal';
+
+
 
 export default function HomePage() {
   useReveal([]);
@@ -43,10 +46,10 @@ export default function HomePage() {
             <span className="script">à chaque instant !</span>
           </h1>
           <div className="hero__actions">
-            <a href="#/menu" className="btn btn--primary btn--lg">Découvrir notre menu <Icon name="arrowRight" size={18} /></a>
-            <a href={business.contact.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn--outline-light btn--lg">
-              <Icon name="whatsapp" size={20} /> Commander
+            <a href={business.contact.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn--primary btn--lg">
+              <Icon name="bag" size={20} /> Commander maintenant <Icon name="arrowRight" size={20} />
             </a>
+            <a href="#/menu" className="btn btn--outline-light btn--lg"><Icon name="note" size={20} /> Voir le menu</a>
           </div>
           <ul className="hero__facts">
             <li><strong>{products.length}</strong><span>gourmandises à la carte</span></li>
@@ -56,6 +59,22 @@ export default function HomePage() {
         </div>
         <a href="#categories" className="hero__scroll" aria-label="Défiler vers le bas" onClick={(e) => { e.preventDefault(); document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' }); }}><span /></a>
       </section>
+
+      <div className="home-benefits">
+        <ul className="container home-benefits__list">
+          {[
+            ['chef', 'Fait maison', 'Recettes artisanales'],
+            ['leaf', 'Ingrédients frais', 'Sélection de qualité'],
+            ['truck', 'Livraison rapide', 'À domicile ou au bureau'],
+            ['bag', 'Commande facile', 'En quelques clics'],
+          ].map(([icon, title, detail]) => (
+            <li key={title}>
+              <Icon name={icon} size={36} />
+              <div><strong>{title}</strong><small>{detail}</small></div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <section className="section categories" id="categories">
         <div className="container">
@@ -111,17 +130,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="boxes-banner">
-<img
-  src={`${import.meta.env.BASE_URL}images/box-family.webp`}
-  alt=""
-  className="boxes-banner__bg"
-  loading="lazy"
-/>        <div className="container boxes-banner__inner" data-reveal>
-          <span className="kicker kicker--light">Boxes & Formules</span>
-          <h2>Des moments gourmands à partager</h2>
-          <p className="script">Plus qu’un repas… une expérience</p>
-          <a href="#/menu?cat=boxes" className="btn btn--primary btn--lg">Voir les boxes <Icon name="arrowRight" size={18} /></a>
+      <section className="container boxes-banner">
+        <img
+          src={`${import.meta.env.BASE_URL}images/box-sharing-banner.jpg`}
+          alt=""
+          className="boxes-banner__bg"
+          loading="lazy"
+        />
+        <div className="boxes-banner__inner">
+          <h2>Des moments gourmands<br />à partager</h2>
+          <p>Découvrez nos boxes et formules, idéales pour vos pauses, vos repas et vos occasions spéciales.</p>
+          <a href="#/menu?cat=boxes" className="btn btn--primary">Découvrir nos boxes &amp; formules <Icon name="arrowRight" size={16} /></a>
+        </div>
+      </section>
+
+      <section className="section miamy-reviews" aria-label="Avis clients">
+        <div className="container">
+          <SectionHeading eyebrow="Nos avis clients" title="Ils parlent de Miamy" script="Merci pour vos retours qui nous donnent encore plus de passion !" />
+          <div className="miamy-reviews__window" tabIndex={0} role="group" aria-label="Témoignages des clients">
+            <div className="miamy-reviews__track">
+              {[0, 1].map(copy => (
+                <div className="miamy-reviews__group" key={copy} aria-hidden={copy === 1 || undefined}>
+                  {reviews.map(([name, rating, quote]) => (
+                    <figure className="miamy-reviews__card" key={name}>
+                      <span className="miamy-reviews__stars" role="img" aria-label={rating + " étoiles sur 5"}>{'★'.repeat(rating)}{'☆'.repeat(5 - rating)}</span>
+                      <blockquote>“{quote}”</blockquote>
+                      <figcaption><span aria-hidden="true">{name[0]}</span>{name}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
